@@ -3,10 +3,14 @@ import Collider from "./collider";
 
 export default class Entity {
     constructor() {
+        /** @type {Vec} */
         this.position = null;
+        /** @type {Vec} */
         this.scale = null;
+        /** @type {Collider} */
         this.collider = null;
 
+        /** @type {CanvasRenderingContext2D} */
         this.ctx = null;
     }
 
