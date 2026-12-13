@@ -10,7 +10,7 @@ const player = new Player();
 player.init(
     game.ctx,
     new Vec(0,0),
-    new Vec(3003,123)
+    new Vec(40,40)
 );
 
 game.activeEntities.push(player);

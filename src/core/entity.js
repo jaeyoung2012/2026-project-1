@@ -27,7 +27,6 @@ export default class Entity {
     }
 
     _render() {
-
         this.ctx.fillRect(
             this.position.x, 
             this.position.y, 
