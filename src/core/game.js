@@ -1,3 +1,5 @@
+import Entity from "./Entity";
+
 export default class Game {
     constructor() {
         this.canvas_element = null;
@@ -9,8 +11,10 @@ export default class Game {
         this.last_timestamp = 0;
         this.delta_time = 0;
 
+        /** @type {Entity[]} */
+        this.activeEntities = [];
+
         this.update = (dt) => {};
-        this.render = () => {};
     }
 
     init(width = 800, height = 600) {
@@ -30,7 +34,10 @@ export default class Game {
         this.last_timestamp = timestamp;
 
         this.update(this.delta_time);
-        this.render(this.ctx);
+
+        for (const entity of this.activeEntities) {
+            entity.update();
+        }
 
         this.animation_id = window.requestAnimationFrame(
             this._update.bind(this)

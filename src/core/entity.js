@@ -14,7 +14,7 @@ export default class Entity {
         this.ctx = null;
     }
 
-    init(ctx, pos = new Vec(0, 0), scale = new Vec(50, 50)) {
+    init(ctx, pos, scale) {
         this.position = pos;
         this.scale = scale;
         this.collider = new Collider(this.position, scale);
@@ -23,11 +23,11 @@ export default class Entity {
     }
 
     update() {
-        this.render();
+        this._render();
     }
 
-    render() {
-        
+    _render() {
+
         this.ctx.fillRect(
             this.position.x, 
             this.position.y, 
